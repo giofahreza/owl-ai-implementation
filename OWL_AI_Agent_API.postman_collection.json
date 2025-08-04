@@ -1,0 +1,358 @@
+{
+  "info": {
+    "name": "OWL AI Agent API",
+    "description": "Production-ready OWL AI Agent with Gemini LLM and PHP API integration\n\nThis collection contains endpoints to test the OWL AI Agent functionality including:\n- Basic agent responses\n- PHP API integration testing\n- Google Search functionality\n- Health checks\n\nMake sure the OWL AI Agent server is running on http://localhost:8001 before testing.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8001",
+      "type": "string"
+    },
+    {
+      "key": "phpApiUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🦉 OWL AI Agent Endpoints",
+      "item": [
+        {
+          "name": "Root - Get API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Get basic information about the OWL AI Agent API"
+          },
+          "response": []
+        },
+        {
+          "name": "Simple Question - No Tools",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What is 2 + 2?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt"]
+            },
+            "description": "Test a simple mathematical question that doesn't require any tools"
+          },
+          "response": []
+        },
+        {
+          "name": "Test PHP API System Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Check the PHP API system status using the /system/status endpoint\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt"]
+            },
+            "description": "Test the PHP API toolkit by checking system status"
+          },
+          "response": []
+        },
+        {
+          "name": "Get PHP API Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Get the list of all users from the PHP API\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt"]
+            },
+            "description": "Test retrieving users from the PHP API"
+          },
+          "response": []
+        },
+        {
+          "name": "Create New User in PHP API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Create a new user in the PHP API with name 'Postman Test User' and email 'postman@test.com'\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt"]
+            },
+            "description": "Test creating a new user via the PHP API"
+          },
+          "response": []
+        },
+        {
+          "name": "Google Search - FastAPI Tutorial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Search Google for 'FastAPI Python tutorial' and give me the top 3 results\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt"]
+            },
+            "description": "Test the Google Search toolkit functionality"
+          },
+          "response": []
+        },
+        {
+          "name": "Google Search - AI Frameworks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Search for information about Python AI agent frameworks\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt"]
+            },
+            "description": "Test Google Search with AI-related queries"
+          },
+          "response": []
+        },
+        {
+          "name": "Complex Request - Multiple Tools",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"First check the PHP API system status, then search Google for 'Python web development best practices'\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt"]
+            },
+            "description": "Test a complex request that might use multiple tools"
+          },
+          "response": []
+        }
+      ],
+      "description": "Main OWL AI Agent endpoints for testing AI functionality"
+    },
+    {
+      "name": "🔧 PHP API Direct Testing",
+      "item": [
+        {
+          "name": "PHP API - Root Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{phpApiUrl}}/",
+              "host": ["{{phpApiUrl}}"],
+              "path": [""]
+            },
+            "description": "Get PHP API information and available endpoints"
+          },
+          "response": []
+        },
+        {
+          "name": "PHP API - System Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{phpApiUrl}}/system/status",
+              "host": ["{{phpApiUrl}}"],
+              "path": ["system", "status"]
+            },
+            "description": "Direct call to PHP API system status endpoint"
+          },
+          "response": []
+        },
+        {
+          "name": "PHP API - Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{phpApiUrl}}/users",
+              "host": ["{{phpApiUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Direct call to get all users from PHP API"
+          },
+          "response": []
+        },
+        {
+          "name": "PHP API - Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Direct API Test User\",\n  \"email\": \"direct@test.com\"\n}"
+            },
+            "url": {
+              "raw": "{{phpApiUrl}}/users",
+              "host": ["{{phpApiUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Direct call to create a new user in PHP API"
+          },
+          "response": []
+        },
+        {
+          "name": "PHP API - Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{phpApiUrl}}/users/1",
+              "host": ["{{phpApiUrl}}"],
+              "path": ["users", "1"]
+            },
+            "description": "Direct call to get a specific user by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "PHP API - Search Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{phpApiUrl}}/users/search?q=John",
+              "host": ["{{phpApiUrl}}"],
+              "path": ["users", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "John"
+                }
+              ]
+            },
+            "description": "Direct call to search users by query"
+          },
+          "response": []
+        }
+      ],
+      "description": "Direct testing of the PHP API endpoints (bypassing the AI agent)"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set timestamp for requests",
+          "pm.globals.set('timestamp', new Date().toISOString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Basic response validation",
+          "pm.test('Status code is 200', function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test('Response time is less than 30 seconds', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(30000);",
+          "});",
+          "",
+          "// For OWL AI Agent responses",
+          "if (pm.request.url.toString().includes('/prompt')) {",
+          "    pm.test('OWL response has required fields', function () {",
+          "        const jsonData = pm.response.json();",
+          "        pm.expect(jsonData).to.have.property('response');",
+          "        pm.expect(jsonData).to.have.property('success');",
+          "    });",
+          "    ",
+          "    pm.test('OWL response is successful', function () {",
+          "        const jsonData = pm.response.json();",
+          "        pm.expect(jsonData.success).to.be.true;",
+          "    });",
+          "}",
+          "",
+          "// For PHP API responses",
+          "if (pm.request.url.toString().includes('8080')) {",
+          "    pm.test('PHP API response has success field', function () {",
+          "        const jsonData = pm.response.json();",
+          "        pm.expect(jsonData).to.have.property('success');",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ]
+}
